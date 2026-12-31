@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>우리집 놀이터</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:"Jua","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",sans-serif;color:#4b3a2f;
+background:linear-gradient(#bfe9ff,#fff6d8 60%,#c9ecaa);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5vh;padding:4vmin}
+h1{font-size:clamp(34px,7vmin,72px);margin:0}
+main{display:flex;flex-wrap:wrap;gap:4vmin;justify-content:center}
+.tile{width:min(320px,80vw);aspect-ratio:1/1.05;border-radius:44px;background:#fffdf5;box-shadow:0 10px 0 #0002;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:inherit;font-size:28px;transition:transform .15s}
+a.tile:active{transform:translateY(6px) scale(.98)}
+.pic{width:62%;height:62%}.soon{opacity:.55}
+</style></head><body>
+<h1>우리집 놀이터</h1>
+<main id="tiles"></main>
+<script type="module">
+import {ART_CSS} from './games/number-whales/js/art.js';
+import {friendSVG} from './games/number-whales/js/whales.js';
+document.head.append(Object.assign(document.createElement('style'),{textContent:ART_CSS}));
+// 새 게임이나 가족 페이지는 여기에 한 줄 추가하면 됩니다.
+const TILES=[
+  {title:'숫자고래 친구들', href:'games/number-whales/', pic:friendSVG(3)},
+  {title:'가족 추억 (준비 중)', pic:'<svg viewBox="0 0 100 100"><rect x="10" y="18" width="80" height="64" rx="10" fill="#ffd98a"/><rect x="18" y="26" width="64" height="48" rx="6" fill="#a9ddf5"/><circle cx="66" cy="40" r="7" fill="#fff3a8"/><path d="M18 74l20-24 14 15 10-9 20 18z" fill="#7fc77a"/></svg>'},
+];
+for(const t of TILES){
+  const el=document.createElement(t.href?'a':'div');
+  el.className='tile'+(t.href?'':' soon'); if(t.href) el.href=t.href;
+  el.innerHTML=`<div class="pic">${t.pic}</div><span></span>`;
+  el.lastChild.textContent=t.title; document.getElementById('tiles').append(el);
+}
+</script></body></html>
